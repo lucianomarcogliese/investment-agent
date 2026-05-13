@@ -1,0 +1,15 @@
+anthropic
+yfinance
+python-dotenv
+requests
+pytest
+numpy
+pandas
+streamlit
+plotly
+ta
+scipy
+reportlab
+openpyxl
+xlsxwriter
+twelvedata>=1.2.0

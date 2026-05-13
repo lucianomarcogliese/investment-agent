@@ -1,0 +1,334 @@
+1. InvestorProfile:
+InvestorProfile(nombre='Inversor Moderado', edad=38, perfil_riesgo='moderado', objetivos=['crecimiento del capital'], horizonte_plazo=24, patrimonio_actual=5000000.0)
+
+Intento 1 falló para https://query1.finance.yahoo.com/v7/finance/quote: 429 Client Error: Too Many Requests for url: https://query1.finance.yahoo.com/v7/finance/quote?symbols=AL30
+Intento 2 falló para https://query1.finance.yahoo.com/v7/finance/quote: 429 Client Error: Too Many Requests for url: https://query1.finance.yahoo.com/v7/finance/quote?symbols=AL30
+Intento 3 falló para https://query1.finance.yahoo.com/v7/finance/quote: 429 Client Error: Too Many Requests for url: https://query1.finance.yahoo.com/v7/finance/quote?symbols=AL30
+Usando fallback para AL30: No se pudo obtener datos de https://query1.finance.yahoo.com/v7/finance/quote: 429 Client Error: Too Many Requests for url: https://query1.finance.yahoo.com/v7/finance/quote?symbols=AL30
+2. Enriched portfolio:
+EnrichedPosition(ticker='GGAL.BA', cantidad=100, tipo_activo='accion', precio_promedio=850.0, valor_actual=611000.0, pl=526000.0, peso_cartera=29.39, cambio_porcentual=-1.768488745980712, volatilidad_30d=np.float64(0.3896866770696772), volumen_promedio=2808991.466666667, rendimiento_30d=None, rendimiento_1y=None, tasa=None, moneda='ARS', vencimiento=None, fuente='yfinance', fecha_actualizacion='2026-05-04T18:38:43.253936', error=None, datos_historicos=[])
+EnrichedPosition(ticker='PAMP.BA', cantidad=200, tipo_activo='accion', precio_promedio=320.0, valor_actual=968000.0, pl=904000.0, peso_cartera=46.56, cambio_porcentual=-2.664655605832078, volatilidad_30d=np.float64(0.4388629019739741), volumen_promedio=1333269.2, rendimiento_30d=None, rendimiento_1y=None, tasa=None, moneda='ARS', vencimiento=None, fuente='yfinance', fecha_actualizacion='2026-05-04T18:38:44.381656', error=None, datos_historicos=[])
+EnrichedPosition(ticker='AL30', cantidad=1, tipo_activo='bono', precio_promedio=500000.0, valor_actual=500000.0, pl=0.0, peso_cartera=24.05, cambio_porcentual=None, volatilidad_30d=0.08, volumen_promedio=None, rendimiento_30d=None, rendimiento_1y=None, tasa=None, moneda='ARS', vencimiento=None, fuente='fallback', fecha_actualizacion=None, error='No se pudo obtener datos de https://query1.finance.yahoo.com/v7/finance/quote: 429 Client Error: Too Many Requests for url: https://query1.finance.yahoo.com/v7/finance/quote?symbols=AL30', datos_historicos=[])
+
+[                       0%                       ][*********************100%***********************]  2 of 2 completed
+3. PortfolioDiagnosis:
+PortfolioDiagnosis(riesgo='moderado', rentabilidad_estimada=220.34, recomendaciones=['Revisar la diversificación de activos y sectores.', 'Alinear la exposición con el perfil de riesgo y el horizonte 12 meses.'], resumen_diagnostico='Perfil: Moderado. Rentabilidad estimada de la cartera: 220.34%. Volatilidad anual estimada: 33.81%. Ratio de Sharpe: 4.45. VaR 95% a 1 día estimado: 72,840.04 ARS. Índice de concentración HHI: 0.3610. Alertas principales: Concentración excesiva en GGAL.BA: 29.39%, supera el umbral de 20%. Concentración excesiva en PAMP.BA: 46.56%, supera el umbral de 20%. Gaps detectados: No hay cobertura en USD para el perfil seleccionado.', volatilidad_cartera=0.33810382337680595, sharpe=4.446533066362265, var_95=72840.0446180103, hhi=0.36100370155204203, correlacion_promedio=0.0513963805698321, alertas=['Concentración excesiva en GGAL.BA: 29.39%, supera el umbral de 20%.', 'Concentración excesiva en PAMP.BA: 46.56%, supera el umbral de 20%.', 'Concentración excesiva en AL30: 24.05%, supera el umbral de 20%.', 'Concentración excesiva en sector Energía: 46.56%, supera el umbral de 35%.', 'Volatilidad de cartera demasiado alta: 33.81%, el umbral para el perfil es 20%.', 'La cartera tiene 3 activos, menos de los 4 recomendados para el perfil moderado.'], gaps=['No hay cobertura en USD para el perfil seleccionado.'])
+
+4. Raw recommendation:
+# 📊 ANÁLISIS DE CARTERA — INVERSOR MODERADO
+**Capital: $5.000.000 ARS | Horizonte: 24 meses | Objetivo: Crecimiento de capital**
+
+---
+
+> ⚠️ **NOTA PRELIMINAR:** No se proporcionó la tabla de posiciones detallada con precios de entrada, cantidades y fechas. El análisis se basa en las proporciones porcentuales y alertas del diagnóstico. Se asume la siguiente composición implícita:
+> - **GGAL.BA**: ~29,39% → $1.469.500 ARS
+> - **PAMP.BA**: ~46,56% → $2.328.000 ARS
+> - **AL30**: ~24,05% → $1.202.500 ARS
+> - **Efectivo/otros**: ~0% (cartera prácticamente invertida al 100%)
+
+---
+
+## 🔴 ALERTAS CRÍTICAS DEL DIAGNÓSTICO
+
+| Alerta | Valor Actual | Umbral Perfil Moderado | Estado |
+|--------|-------------|----------------------|--------|
+| Concentración GGAL.BA | 29,39% | ≤20% | 🔴 EXCEDE |
+| Concentración PAMP.BA | 46,56% | ≤20% | 🔴 EXCEDE |
+| Concentración AL30 | 24,05% | ≤20% | 🟡 EXCEDE |
+| Sector Energía | 46,56% | ≤35% | 🔴 EXCEDE |
+| Volatilidad cartera | 33,81% | ≤20% | 🔴 EXCEDE |
+| Nº de activos | 3 | ≥4 | 🟡 INSUFICIENTE |
+| Cobertura USD | 0% | Recomendada | 🔴 GAP |
+
+---
+
+---
+
+# 1️⃣ POSICIÓN: PAMP.BA (Pampa Energía)
+**Peso actual: 46,56% → $2.328.000 ARS**
+
+---
+
+### 📋 DIAGNÓSTICO
+PAMP.BA es la acción de Pampa Energía, la mayor empresa integrada de energía eléctrica de Argentina. Representa casi la mitad de la cartera, lo cual convierte cualquier movimiento adverso de este papel en un evento de alto impacto patrimonial. La concentración de 46,56% supera más del doble el umbral del 20% establecido para un perfil moderado.
+
+### 🌐 CONTEXTO DE MERCADO
+El sector energético argentino atraviesa un momento de transición regulatoria relevante bajo el gobierno de Milei: el proceso de desregulación tarifaria favorece estructuralmente a generadoras como PAMP, ya que históricamente los precios estaban represados. Sin embargo:
+- Las valuaciones del sector ya incorporan parte del escenario optimista de normalización.
+- El riesgo regulatorio en Argentina nunca desaparece completamente; un cambio de señales políticas puede revertir ganancias rápidamente.
+- PAMP cotiza también como ADR (PAM) en NYSE, lo que la expone a flujos de capitales internacionales y volatilidad del dólar financiero.
+
+### 🎯 ALINEACIÓN CON PERFIL
+**No alineada.** Un inversor moderado con horizonte de 24 meses no debería tener casi la mitad de su patrimonio en un único activo del sector más volátil del mercado local. La volatilidad de cartera del 33,81% está fuertemente traccionada por esta posición.
+
+### 🧠 RAZONAMIENTO
+La tesis de inversión en PAMP puede ser válida (desregulación + crecimiento de generación), pero el tamaño de la posición destruye la lógica de gestión de riesgo. Si PAMP cae un 30% (escenario posible en acciones argentinas en cualquier trimestre), la cartera pierde ~14 puntos porcentuales de valor total solo por este papel. El ratio de Sharpe de 4,45 es excepcionalmente alto, lo que sugiere que la rentabilidad estimada puede estar sobreajustada o basada en un período de alta performance pasada que no debe extrapolarse. **La acción correcta es reducir, no vender**, ya que la tesis sectorial tiene fundamentos, pero el tamaño es insostenible.
+
+---
+
+## ✅ ACCIÓN: **REDUCIR**
+
+| Parámetro | Detalle |
+|-----------|---------|
+| **De** | 46,56% ($2.328.000 ARS) |
+| **A** | 18-20% ($900.000 - $1.000.000 ARS) |
+| **Monto a liberar** | ~$1.328.000 - $1.428.000 ARS |
+| **Convicción** | 🔴 **ALTA** |
+| **Riesgo si NO se actúa** | Una corrección del 25-35% en PAMP (históricamente frecuente) impacta entre 11-16 p.p. en el capital total. Con horizonte 24 meses, la probabilidad de atravesar al menos una corrección de esa magnitud es elevada. |
+| **Alternativas consideradas** | Mantener y agregar otros activos para diluir → descartado porque requeriría triplicar el capital; vender todo → descartado porque la tesis sectorial tiene fundamento. |
+| **Supuesto clave** | El proceso de normalización tarifaria continúa; si se revierte, incluso el 18-20% debería revisarse a la baja. |
+
+---
+
+---
+
+# 2️⃣ POSICIÓN: GGAL.BA (Grupo Financiero Galicia)
+**Peso actual: 29,39% → $1.469.500 ARS**
+
+---
+
+### 📋 DIAGNÓSTICO
+GGAL.BA es la holding del Banco Galicia, uno de los bancos privados líderes de Argentina. Con un peso del 29,39%, supera en casi 10 puntos el umbral máximo recomendado para un activo individual en perfil moderado. Es el segundo mayor riesgo concentrado de la cartera.
+
+### 🌐 CONTEXTO DE MERCADO
+El sector financiero argentino está en un momento de fuerte revalorización, impulsado por:
+- **Normalización macroeconómica**: reducción de la inflación y estabilización del tipo de cambio generan expansión del crédito.
+- **Remonetización de la economía**: con menor inflación, los argentinos vuelven gradualmente al peso, lo que expande los depósitos bancarios.
+- **Valuaciones**: los bancos argentinos cotizan aún con descuentos significativos frente a pares regionales en términos de P/BV (precio/valor libro), lo que representa upside potencial.
+- **Riesgo**: el sector bancario argentino tiene correlación histórica alta con crisis soberanas. Un deterioro fiscal o tensión cambiaria impacta directamente en los balances bancarios.
+
+### 🎯 ALINEACIÓN CON PERFIL
+**Parcialmente alineada.** La tesis es atractiva para un inversor de crecimiento, pero el tamaño excede el límite de concentración. A diferencia de PAMP, el exceso es menor (9 p.p. sobre el umbral vs. 26 p.p. de PAMP), por lo que la reducción necesaria es más moderada.
+
+### 🧠 RAZONAMIENTO
+GGAL tiene una de las mejores exposiciones al ciclo de normalización argentino: si el programa económico actual tiene éxito en los próximos 24 meses, la banca privada será uno de los grandes beneficiarios vía expansión del crédito y mejora de márgenes. Sin embargo, este escenario optimista ya está parcialmente priceado. Reducir a un 20% permite mantener la exposición al upside mientras se libera capital para diversificar, bajando la volatilidad agregada de la cartera.
+
+---
+
+## ✅ ACCIÓN: **REDUCIR**
+
+| Parámetro | Detalle |
+|-----------|---------|
+| **De** | 29,39% ($1.469.500 ARS) |
+| **A** | 18-20% ($900.000 - $1.000.000 ARS) |
+| **Monto a liberar** | ~$469.500 - $569.500 ARS |
+| **Convicción** | 🟡 **MEDIA-ALTA** |
+| **Riesgo si NO se actúa** | Menor que en PAMP, pero una crisis de confianza en el sistema financiero (ej: reperfilamiento o tensión cambiaria) puede generar caídas del 40-50% en el sector, impactando ~12-14 p.p. en el capital total. |
+| **Alternativas consideradas** | Mantener en 29% y rotar otros activos → el problema es que la volatilidad total no bajaría suficientemente. |
+| **Supuesto clave** | Continuidad del programa económico actual y ausencia de crisis bancaria sistémica en el horizonte de 24 meses. |
+
+---
+
+---
+
+# 3️⃣ POSICIÓN: AL30 (Bono Soberano Argentina 2030 en USD)
+**Peso actual: 24,05% → $1.202.500 ARS**
+
+---
+
+### 📋 DIAGNÓSTICO
+AL30 es el bono soberano argentino con vencimiento en 2030, denominado en dólares bajo ley local (AL = Ley Argentina). Paga cupones semestrales y amortiza capital en cuotas. Es el único instrumento de renta fija y el único con exposición implícita al dólar en la cartera actual. Sin embargo, el diagnóstico señala explícitamente que **no hay cobertura en USD adecuada para el perfil**, lo que amerita análisis.
+
+### 🌐 CONTEXTO DE MERCADO
+- **Precio y paridad**: los bonos soberanos argentinos cotizan con rendimientos que reflejan riesgo país elevado (aunque el EMBI+ Argentina ha comprimido significativamente desde los máximos de 2022-2023). A mayor compresión de spreads, mayor apreciación del capital del bono.
+- **Riesgo de crédito**: Argentina tiene historial de defaults (2001, 2014, 2020). Bajo el escenario actual de ajuste fiscal, el riesgo de corto plazo ha disminuido, pero no desaparece en un horizonte de 24 meses.
+- **Ley local vs. ley extranjera**: AL30 (ley local) tiene menor protección legal para el inversor que GD30 (ley Nueva York). En caso de reestructuración, los bonos ley local suelen recibir peor trato.
+- **Cobertura cambiaria**: AL30 otorga exposición en dólares, lo que es valioso en Argentina; sin embargo, esta cobertura es **indirecta y con riesgo soberano asociado**.
+
+### 🎯 ALINEACIÓN CON PERFIL
+**Moderadamente alineada.** La renta fija en dólares es apropiada para un perfil moderado. El problema es que AL30 específicamente combina exposición al dólar con riesgo soberano argentino elevado, lo que lo hace más agresivo que un instrumento de cobertura cambiaria "pura". Además, el peso del 24% supera levemente el umbral del 20%.
+
+### 🧠 RAZONAMIENTO
+AL30 cumple una función útil en la cartera: es el único activo descorrelacionado parcialmente de las acciones locales y provee flujo en dólares. Reducirlo eliminaria el único "ancla" de renta fija y empeoraría la ausencia de cobertura USD. Sin embargo, su peso debe ajustarse al 20% para cumplir el umbral. La alternativa de complementarlo o reemplazarlo parcialmente con **Obligaciones Negociables (ONs) de empresas grado inversión en USD** (como ONs de YPF, Pampa, Telecom) podría mejorar la calidad crediticia de la cobertura cambiaria.
+
+---
+
+## ✅ ACCIÓN: **MANTENER con ajuste técnico mínimo**
+
+| Parámetro | Detalle |
+|-----------|---------|
+| **Peso actual** | 24,05% ($1.202.500 ARS) |
+| **Ajuste sugerido** | Reducir levemente a 18-20% ($900.000 - $1.000.000 ARS), liberando ~$200.000 ARS |
+| **Convicción** | 🟡 **MEDIA** |
+| **Riesgo si NO se actúa** | Menor que en las acciones. El riesgo principal es un evento de crédito soberano; en escenario base de continuidad del programa, el bono debería sostenerse o apreciarse por compresión de spreads. |
+| **Alternativas consideradas** | Reemplazar por GD30 (ley Nueva York, mejor protección legal) → válido; agregar ONs corporativas en USD → recomendado como complemento. |
+| **Supuesto clave** | Argentina no entra en default ni reestructuración en los próximos 24 meses. Si el riesgo país vuelve a escalar >2.000 bps, revisar urgentemente. |
+
+---
+
+---
+
+# 🔄 PLAN DE ACCIÓN CONSOLIDADO: REASIGNACIÓN DE CAPITAL
+
+## Capital liberado por reducciones:
+
+| Activo | Capital Actual | Capital Post-Ajuste | Liberado |
+|--------|---------------|--------------------|---------:|
+| PAMP.BA | $2.328.000 | $950.000 | **$1.378.000** |
+| GGAL.BA | $1.469.500 | $950.000 | **$519.500** |
+| AL30 | $1.202.500 | $950.000 | **$252.500** |
+| **TOTAL LIBERADO** | | | **~$2.150.000** |
+
+---
+
+## 🟢 ACTIVOS SUGERIDOS PARA INCORPORAR CON EL CAPITAL LIBERADO
+
+*(Estas son sugerencias de categorías; cada incorporación requiere análisis específico actualizado)*
+
+### A) AGREGAR: Fondo de Money Market / Cauciones (Liquidez táctica)
+| Concepto | Detalle |
+|----------|---------|
+| **Monto sugerido** | $500.000 ARS (~10% cartera) |
+| **Función** | Reducir volatilidad, mantener liquidez para oportunidades |
+| **Instrumento** | FCI Money Market de primera línea (Fima, Compass, etc.) |
+| **Convicción** | 🟢 ALTA |
+| **Riesgo** | Rendimiento real negativo si la inflación repunta |
+
+### B) AGREGAR: ON Corporativa en USD (Cobertura cambiaria de calidad)
+| Concepto | Detalle |
+|----------|---------|
+| **Monto sugerido** | $750.000 ARS (~15% cartera) |
+| **Función** | Exposición al dólar con menor riesgo soberano que AL30 |
+| **Instrumento** | ONs de empresas con buena calificación: Telecom, Loma Negra, Mercado Libre (ley NY) |
+| **Convicción** | 🟢 ALTA |
+| **Riesgo** | Riesgo corporativo puntual; diversificar en al menos 2 emisores |
+
+### C) AGREGAR: Segundo banco / Financiera (Diversificación sectorial financiero)
+| Concepto | Detalle |
+|----------|---------|
+| **Monto sugerido** | $450.000
+
+5. Formatted recommendation:
+# 📊 ANÁLISIS DE CARTERA — INVERSOR MODERADO
+**Capital: $5.000.000 ARS | Horizonte: 24 meses | Objetivo: Crecimiento de capital**
+---
+> ⚠️ **NOTA PRELIMINAR:** No se proporcionó la tabla de posiciones detallada con precios de entrada, cantidades y fechas. El análisis se basa en las proporciones porcentuales y alertas del diagnóstico. Se asume la siguiente composición implícita:
+> - **GGAL.BA**: ~29,39% → $1.469.500 ARS
+> - **PAMP.BA**: ~46,56% → $2.328.000 ARS
+> - **AL30**: ~24,05% → $1.202.500 ARS
+> - **Efectivo/otros**: ~0% (cartera prácticamente invertida al 100%)
+---
+## 🔴 ALERTAS CRÍTICAS DEL DIAGNÓSTICO
+| Alerta | Valor Actual | Umbral Perfil Moderado | Estado |
+|--------|-------------|----------------------|--------|
+| Concentración GGAL.BA | 29,39% | ≤20% | 🔴 EXCEDE |
+| Concentración PAMP.BA | 46,56% | ≤20% | 🔴 EXCEDE |
+| Concentración AL30 | 24,05% | ≤20% | 🟡 EXCEDE |
+| Sector Energía | 46,56% | ≤35% | 🔴 EXCEDE |
+| Volatilidad cartera | 33,81% | ≤20% | 🔴 EXCEDE |
+| Nº de activos | 3 | ≥4 | 🟡 INSUFICIENTE |
+| Cobertura USD | 0% | Recomendada | 🔴 GAP |
+---
+---
+# 1️⃣ POSICIÓN: PAMP.BA (Pampa Energía)
+**Peso actual: 46,56% → $2.328.000 ARS**
+---
+### 📋 DIAGNÓSTICO
+PAMP.BA es la acción de Pampa Energía, la mayor empresa integrada de energía eléctrica de Argentina. Representa casi la mitad de la cartera, lo cual convierte cualquier movimiento adverso de este papel en un evento de alto impacto patrimonial. La concentración de 46,56% supera más del doble el umbral del 20% establecido para un perfil moderado.
+### 🌐 CONTEXTO DE MERCADO
+El sector energético argentino atraviesa un momento de transición regulatoria relevante bajo el gobierno de Milei: el proceso de desregulación tarifaria favorece estructuralmente a generadoras como PAMP, ya que históricamente los precios estaban represados. Sin embargo:
+- Las valuaciones del sector ya incorporan parte del escenario optimista de normalización.
+- El riesgo regulatorio en Argentina nunca desaparece completamente; un cambio de señales políticas puede revertir ganancias rápidamente.
+- PAMP cotiza también como ADR (PAM) en NYSE, lo que la expone a flujos de capitales internacionales y volatilidad del dólar financiero.
+### 🎯 ALINEACIÓN CON PERFIL
+**No alineada.** Un inversor moderado con horizonte de 24 meses no debería tener casi la mitad de su patrimonio en un único activo del sector más volátil del mercado local. La volatilidad de cartera del 33,81% está fuertemente traccionada por esta posición.
+### 🧠 RAZONAMIENTO
+La tesis de inversión en PAMP puede ser válida (desregulación + crecimiento de generación), pero el tamaño de la posición destruye la lógica de gestión de riesgo. Si PAMP cae un 30% (escenario posible en acciones argentinas en cualquier trimestre), la cartera pierde ~14 puntos porcentuales de valor total solo por este papel. El ratio de Sharpe de 4,45 es excepcionalmente alto, lo que sugiere que la rentabilidad estimada puede estar sobreajustada o basada en un período de alta performance pasada que no debe extrapolarse. **La acción correcta es reducir, no vender**, ya que la tesis sectorial tiene fundamentos, pero el tamaño es insostenible.
+---
+## ✅ ACCIÓN: **REDUCIR**
+| Parámetro | Detalle |
+|-----------|---------|
+| **De** | 46,56% ($2.328.000 ARS) |
+| **A** | 18-20% ($900.000 - $1.000.000 ARS) |
+| **Monto a liberar** | ~$1.328.000 - $1.428.000 ARS |
+| **Convicción** | 🔴 **ALTA** |
+| **Riesgo si NO se actúa** | Una corrección del 25-35% en PAMP (históricamente frecuente) impacta entre 11-16 p.p. en el capital total. Con horizonte 24 meses, la probabilidad de atravesar al menos una corrección de esa magnitud es elevada. |
+| **Alternativas consideradas** | Mantener y agregar otros activos para diluir → descartado porque requeriría triplicar el capital; vender todo → descartado porque la tesis sectorial tiene fundamento. |
+| **Supuesto clave** | El proceso de normalización tarifaria continúa; si se revierte, incluso el 18-20% debería revisarse a la baja. |
+---
+---
+# 2️⃣ POSICIÓN: GGAL.BA (Grupo Financiero Galicia)
+**Peso actual: 29,39% → $1.469.500 ARS**
+---
+### 📋 DIAGNÓSTICO
+GGAL.BA es la holding del Banco Galicia, uno de los bancos privados líderes de Argentina. Con un peso del 29,39%, supera en casi 10 puntos el umbral máximo recomendado para un activo individual en perfil moderado. Es el segundo mayor riesgo concentrado de la cartera.
+### 🌐 CONTEXTO DE MERCADO
+El sector financiero argentino está en un momento de fuerte revalorización, impulsado por:
+- **Normalización macroeconómica**: reducción de la inflación y estabilización del tipo de cambio generan expansión del crédito.
+- **Remonetización de la economía**: con menor inflación, los argentinos vuelven gradualmente al peso, lo que expande los depósitos bancarios.
+- **Valuaciones**: los bancos argentinos cotizan aún con descuentos significativos frente a pares regionales en términos de P/BV (precio/valor libro), lo que representa upside potencial.
+- **Riesgo**: el sector bancario argentino tiene correlación histórica alta con crisis soberanas. Un deterioro fiscal o tensión cambiaria impacta directamente en los balances bancarios.
+### 🎯 ALINEACIÓN CON PERFIL
+**Parcialmente alineada.** La tesis es atractiva para un inversor de crecimiento, pero el tamaño excede el límite de concentración. A diferencia de PAMP, el exceso es menor (9 p.p. sobre el umbral vs. 26 p.p. de PAMP), por lo que la reducción necesaria es más moderada.
+### 🧠 RAZONAMIENTO
+GGAL tiene una de las mejores exposiciones al ciclo de normalización argentino: si el programa económico actual tiene éxito en los próximos 24 meses, la banca privada será uno de los grandes beneficiarios vía expansión del crédito y mejora de márgenes. Sin embargo, este escenario optimista ya está parcialmente priceado. Reducir a un 20% permite mantener la exposición al upside mientras se libera capital para diversificar, bajando la volatilidad agregada de la cartera.
+---
+## ✅ ACCIÓN: **REDUCIR**
+| Parámetro | Detalle |
+|-----------|---------|
+| **De** | 29,39% ($1.469.500 ARS) |
+| **A** | 18-20% ($900.000 - $1.000.000 ARS) |
+| **Monto a liberar** | ~$469.500 - $569.500 ARS |
+| **Convicción** | 🟡 **MEDIA-ALTA** |
+| **Riesgo si NO se actúa** | Menor que en PAMP, pero una crisis de confianza en el sistema financiero (ej: reperfilamiento o tensión cambiaria) puede generar caídas del 40-50% en el sector, impactando ~12-14 p.p. en el capital total. |
+| **Alternativas consideradas** | Mantener en 29% y rotar otros activos → el problema es que la volatilidad total no bajaría suficientemente. |
+| **Supuesto clave** | Continuidad del programa económico actual y ausencia de crisis bancaria sistémica en el horizonte de 24 meses. |
+---
+---
+# 3️⃣ POSICIÓN: AL30 (Bono Soberano Argentina 2030 en USD)
+**Peso actual: 24,05% → $1.202.500 ARS**
+---
+### 📋 DIAGNÓSTICO
+AL30 es el bono soberano argentino con vencimiento en 2030, denominado en dólares bajo ley local (AL = Ley Argentina). Paga cupones semestrales y amortiza capital en cuotas. Es el único instrumento de renta fija y el único con exposición implícita al dólar en la cartera actual. Sin embargo, el diagnóstico señala explícitamente que **no hay cobertura en USD adecuada para el perfil**, lo que amerita análisis.
+### 🌐 CONTEXTO DE MERCADO
+- **Precio y paridad**: los bonos soberanos argentinos cotizan con rendimientos que reflejan riesgo país elevado (aunque el EMBI+ Argentina ha comprimido significativamente desde los máximos de 2022-2023). A mayor compresión de spreads, mayor apreciación del capital del bono.
+- **Riesgo de crédito**: Argentina tiene historial de defaults (2001, 2014, 2020). Bajo el escenario actual de ajuste fiscal, el riesgo de corto plazo ha disminuido, pero no desaparece en un horizonte de 24 meses.
+- **Ley local vs. ley extranjera**: AL30 (ley local) tiene menor protección legal para el inversor que GD30 (ley Nueva York). En caso de reestructuración, los bonos ley local suelen recibir peor trato.
+- **Cobertura cambiaria**: AL30 otorga exposición en dólares, lo que es valioso en Argentina; sin embargo, esta cobertura es **indirecta y con riesgo soberano asociado**.
+### 🎯 ALINEACIÓN CON PERFIL
+**Moderadamente alineada.** La renta fija en dólares es apropiada para un perfil moderado. El problema es que AL30 específicamente combina exposición al dólar con riesgo soberano argentino elevado, lo que lo hace más agresivo que un instrumento de cobertura cambiaria "pura". Además, el peso del 24% supera levemente el umbral del 20%.
+### 🧠 RAZONAMIENTO
+AL30 cumple una función útil en la cartera: es el único activo descorrelacionado parcialmente de las acciones locales y provee flujo en dólares. Reducirlo eliminaria el único "ancla" de renta fija y empeoraría la ausencia de cobertura USD. Sin embargo, su peso debe ajustarse al 20% para cumplir el umbral. La alternativa de complementarlo o reemplazarlo parcialmente con **Obligaciones Negociables (ONs) de empresas grado inversión en USD** (como ONs de YPF, Pampa, Telecom) podría mejorar la calidad crediticia de la cobertura cambiaria.
+---
+## ✅ ACCIÓN: **MANTENER con ajuste técnico mínimo**
+| Parámetro | Detalle |
+|-----------|---------|
+| **Peso actual** | 24,05% ($1.202.500 ARS) |
+| **Ajuste sugerido** | Reducir levemente a 18-20% ($900.000 - $1.000.000 ARS), liberando ~$200.000 ARS |
+| **Convicción** | 🟡 **MEDIA** |
+| **Riesgo si NO se actúa** | Menor que en las acciones. El riesgo principal es un evento de crédito soberano; en escenario base de continuidad del programa, el bono debería sostenerse o apreciarse por compresión de spreads. |
+| **Alternativas consideradas** | Reemplazar por GD30 (ley Nueva York, mejor protección legal) → válido; agregar ONs corporativas en USD → recomendado como complemento. |
+| **Supuesto clave** | Argentina no entra en default ni reestructuración en los próximos 24 meses. Si el riesgo país vuelve a escalar >2.000 bps, revisar urgentemente. |
+---
+---
+# 🔄 PLAN DE ACCIÓN CONSOLIDADO: REASIGNACIÓN DE CAPITAL
+## Capital liberado por reducciones:
+| Activo | Capital Actual | Capital Post-Ajuste | Liberado |
+|--------|---------------|--------------------|---------:|
+| PAMP.BA | $2.328.000 | $950.000 | **$1.378.000** |
+| GGAL.BA | $1.469.500 | $950.000 | **$519.500** |
+| AL30 | $1.202.500 | $950.000 | **$252.500** |
+| **TOTAL LIBERADO** | | | **~$2.150.000** |
+---
+## 🟢 ACTIVOS SUGERIDOS PARA INCORPORAR CON EL CAPITAL LIBERADO
+*(Estas son sugerencias de categorías; cada incorporación requiere análisis específico actualizado)*
+### A) AGREGAR: Fondo de Money Market / Cauciones (Liquidez táctica)
+| Concepto | Detalle |
+|----------|---------|
+| **Monto sugerido** | $500.000 ARS (~10% cartera) |
+| **Función** | Reducir volatilidad, mantener liquidez para oportunidades |
+| **Instrumento** | FCI Money Market de primera línea (Fima, Compass, etc.) |
+| **Convicción** | 🟢 ALTA |
+| **Riesgo** | Rendimiento real negativo si la inflación repunta |
+### B) AGREGAR: ON Corporativa en USD (Cobertura cambiaria de calidad)
+| Concepto | Detalle |
+|----------|---------|
+| **Monto sugerido** | $750.000 ARS (~15% cartera) |
+| **Función** | Exposición al dólar con menor riesgo soberano que AL30 |
+| **Instrumento** | ONs de empresas con buena calificación: Telecom, Loma Negra, Mercado Libre (ley NY) |
+| **Convicción** | 🟢 ALTA |
+| **Riesgo** | Riesgo corporativo puntual; diversificar en al menos 2 emisores |
+### C) AGREGAR: Segundo banco / Financiera (Diversificación sectorial financiero)
+| Concepto | Detalle |
+|----------|---------|
+| **Monto sugerido** | $450.000
